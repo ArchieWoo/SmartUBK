@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:SmartUBK.ViewModels"
+             x:Class="SmartUBK.Pages.StartupPage"
+             x:DataType="vm:StartupViewModel"
+             Title="SmartUBK Initialization">
+
+    <Grid Padding="20" RowDefinitions="Auto,*,Auto" RowSpacing="20">
+        
+        <!-- Header -->
+        <VerticalStackLayout Grid.Row="0" Spacing="10">
+            <Label Text="SmartUBK" 
+                   FontSize="32" 
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+            <Label Text="Unified Business Knowledge Management" 
+                   FontSize="16"
+                   HorizontalOptions="Center"
+                   TextColor="{DynamicResource Secondary}"/>
+        </VerticalStackLayout>
+
+        <!-- Main Content -->
+        <VerticalStackLayout Grid.Row="1" 
+                             Spacing="30" 
+                             VerticalOptions="Center"
+                             IsVisible="{Binding NeedsInitialization}">
+            
+            <Label Text="{Binding StatusMessage}" 
+                   FontSize="16"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,0,0,20"/>
+
+            <!-- Initialize Button -->
+            <Button Text="Initialize Data" 
+                    Command="{Binding InitializeCommand}"
+                    IsEnabled="{Binding IsInitializing, Converter={StaticResource InvertedBoolConverter}}"
+                    HorizontalOptions="Center"
+                    WidthRequest="200"/>
+
+            <!-- Loading Indicator -->
+            <ActivityIndicator IsRunning="{Binding IsInitializing}" 
+                               IsVisible="{Binding IsInitializing}"
+                               Color="{DynamicResource Primary}"
+                               HeightRequest="40"/>
+
+        </VerticalStackLayout>
+
+        <!-- Skip Button (bottom) -->
+        <Button Grid.Row="2" 
+                Text="Skip (Use Empty Data)" 
+                Command="{Binding SkipCommand}"
+                IsVisible="{Binding NeedsInitialization}"
+                IsEnabled="{Binding IsInitializing, Converter={StaticResource InvertedBoolConverter}}"
+                HorizontalOptions="Center"
+                BackgroundColor="Transparent"
+                TextColor="{DynamicResource Secondary}"/>
+
+    </Grid>
+
+</ContentPage>

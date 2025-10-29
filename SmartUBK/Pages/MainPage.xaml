@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SmartUBK.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="SmartUBK">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Command="{Binding BrowseAllCommand}" Text="Browse All" />
+        <ToolbarItem Command="{Binding AddCommand}" Text="Add" />
+    </ContentPage.ToolbarItems>
+
+    <Grid ColumnDefinitions="*" RowDefinitions="Auto,Auto,*">
+        <!--  Search area (responsive)  -->
+        <FlexLayout
+            Grid.Row="0"
+            Padding="12"
+            AlignItems="Center"
+            Direction="Row"
+            JustifyContent="Start"
+            Wrap="Wrap">
+            <SearchBar
+                x:Name="AbbrevSearch"
+                Margin="4"
+                FlexLayout.Basis="40%"
+                Placeholder="Abbreviation"
+                SearchCommand="{Binding SearchAbbreviationCommand}"
+                SearchCommandParameter="{Binding Text, Source={x:Reference AbbrevSearch}}"
+                Text="{Binding AbbrevQuery}" />
+            <SearchBar
+                x:Name="EnglishSearch"
+                Margin="4"
+                FlexLayout.Basis="40%"
+                Placeholder="English Name"
+                SearchCommand="{Binding SearchEnglishCommand}"
+                SearchCommandParameter="{Binding Text, Source={x:Reference EnglishSearch}}"
+                Text="{Binding EnglishQuery}" />
+            <SearchBar
+                x:Name="GermanSearch"
+                Margin="4"
+                FlexLayout.Basis="40%"
+                Placeholder="German Name"
+                SearchCommand="{Binding SearchGermanCommand}"
+                SearchCommandParameter="{Binding Text, Source={x:Reference GermanSearch}}"
+                Text="{Binding GermanQuery}" />
+        </FlexLayout>
+
+        <!--  Optional summary / adaptive info  -->
+        <Label
+            Grid.Row="1"
+            Padding="12"
+            HorizontalOptions="Start"
+            Text="{Binding SearchResults.Count, StringFormat='Results: {0}'}" />
+
+        <!--  Results  -->
+        <CollectionView
+            x:Name="ResultsView"
+            Grid.Row="2"
+            Margin="8"
+            ItemsSource="{Binding SearchResults}"
+            SelectionMode="Single">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame
+                        Margin="6"
+                        Padding="8"
+                        CornerRadius="6"
+                        HasShadow="True">
+                        <Grid ColumnDefinitions="*,2*">
+                            <Label FontAttributes="Bold" Text="{Binding AbbreviationName}" />
+                            <StackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="{Binding LongNameEnglish}" />
+                                <Label
+                                    FontAttributes="Italic"
+                                    FontSize="12"
+                                    Text="{Binding LongNameGerman}"
+                                    TextColor="Gray" />
+                            </StackLayout>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
