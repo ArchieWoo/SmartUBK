@@ -18,5 +18,8 @@
 
         // Score used for fuzzy search ranking
         public int Score { get; set; }
+
+        // Property for alternating row colors
+        public bool IsEvenRow { get; set; }
     }
 }

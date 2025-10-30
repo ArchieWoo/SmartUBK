@@ -1,7 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
-using SmartUBK.Services;
+using SmartUBK.Interfaces;
 
 namespace SmartUBK.ViewModels
 {
@@ -9,13 +9,16 @@ namespace SmartUBK.ViewModels
     {
         private readonly IInitializationService _initService;
         private readonly IDataService _dataService;
+        private readonly MainViewModel _mainViewModel;
 
         public StartupViewModel(
             IInitializationService initService,
-            IDataService dataService)
+            IDataService dataService,
+            MainViewModel mainViewModel)
         {
             _initService = initService;
             _dataService = dataService;
+            _mainViewModel = mainViewModel;
 
             InitializeCommand = new Command(async () => await OnInitializeAsync());
             SkipCommand = new Command(OnSkip);
@@ -57,7 +60,7 @@ namespace SmartUBK.ViewModels
             else
             {
                 NeedsInitialization = false;
-                StatusMessage = "数据已准备就绪！";
+                StatusMessage = "数据已准备就绪。";
                 NavigateToMainPage();
             }
         }
@@ -78,8 +81,15 @@ namespace SmartUBK.ViewModels
 
             if (success)
             {
+                System.Diagnostics.Debug.WriteLine("[StartupViewModel] Data imported successfully, reloading...");
+                
                 // Reload data service
                 _dataService.ReloadData();
+                
+                // Refresh MainViewModel
+                _mainViewModel.LoadDataFromService();
+                
+                System.Diagnostics.Debug.WriteLine($"[StartupViewModel] MainViewModel now has {_mainViewModel.Items.Count} items");
 
                 // Wait a moment to show success message
                 await Task.Delay(1500);

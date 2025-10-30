@@ -1,5 +1,3 @@
-using SmartUBK.Models;
-
 namespace SmartUBK.Pages
 {
     public partial class UBKEditPage : ContentPage

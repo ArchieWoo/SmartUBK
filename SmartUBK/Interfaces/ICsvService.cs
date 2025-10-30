@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using SmartUBK.Models;
 using SmartUBK.Services;
 
-namespace SmartUBK.Services
+namespace SmartUBK.Interfaces
 {
     public interface ICsvService
     {

@@ -1,3 +1,4 @@
+using SmartUBK.Interfaces;
 using SmartUBK.Models;
 using System.Text;
 
@@ -6,74 +7,54 @@ namespace SmartUBK.Services
     public class CsvService : ICsvService
     {
         // ParseCsv can detect two formats:
-        // - Format A: each line is a single CSV field in column 0 which itself contains comma-separated values (Excel shows only one column)
-        // - Format B: CSV already split into multiple columns (Excel shows multiple columns)
+        // - Format A: Standard CSV with multiple columns separated by commas (Excel shows multiple columns)
+        // - Format B: Semicolon-grouped format with specific markers like "Released" or "Draft"
         public IEnumerable<UBKItemModel> ParseCsv(string csvContent, CsvMapping? mapping = null)
         {
             if (string.IsNullOrWhiteSpace(csvContent))
                 yield break;
 
-            // First try to detect if this content matches the semicolon-grouped format used in user's implementation
-            // Heuristic: presence of many semicolons and markers like "Released" or "Draft" used as separators in their code.
-            if (csvContent.Contains(";"))
+            using var reader = new System.IO.StringReader(csvContent);
+            string? firstLine = reader.ReadLine();
+            if (firstLine == null)
+                yield break;
+
+            // Detect format by counting top-level commas in the first line
+            int commaCount = TopLevelFieldCount(firstLine) - 1; // subtract 1 to get comma count from field count
+            
+            // If comma count is greater than a threshold (e.g., 5), it's likely Format A (standard CSV)
+            const int CommaThreshold = 15;
+            bool isStandardCsv = commaCount >= CommaThreshold;
+
+            if (!isStandardCsv)
             {
-                // Try parse using semicolon grouped logic
+                // Try parse using semicolon grouped logic (Format B)
                 foreach (var item in ParseCsvFromExcelSemicolonFormat(csvContent))
                     yield return item;
                 yield break;
             }
 
-            using var reader = new System.IO.StringReader(csvContent);
-            string? headerLine = reader.ReadLine();
+            // Parse as standard CSV (Format A)
+            // Reset reader to parse from beginning
+            using var reader2 = new System.IO.StringReader(csvContent);
+            
+            // First line is the header (not valid data)
+            string? headerLine = reader2.ReadLine();
             if (headerLine == null)
                 yield break;
 
-            // Peek at first data line to detect format
-            var peekLine = reader.ReadLine();
-            if (peekLine == null)
-                yield break;
+            var headers = SplitCsvLine(headerLine);
 
-            // Reset reader by re-reading: we'll process header + peekLine + rest
-            reader.Dispose();
-            using var reader2 = new System.IO.StringReader(csvContent);
-
-            var lines = new List<string>();
-            string? l;
-            while ((l = reader2.ReadLine()) != null)
-                lines.Add(l);
-
-            if (lines.Count == 0) yield break;
-
-            var header = lines[0];
-
-            // Determine if data rows are single-column where that column contains comma-separated values.
-            bool peekLineIsSingleColumn = TopLevelFieldCount(lines[1]) == 1;
-
-            int startIndex = 1;
-            string[] headers;
-
-            if (peekLineIsSingleColumn)
+            // Parse data rows
+            string? dataLine;
+            while ((dataLine = reader2.ReadLine()) != null)
             {
-                var innerHeaders = SplitCsvLine(header);
-                headers = innerHeaders;
+                if (string.IsNullOrWhiteSpace(dataLine))
+                    continue;
 
-                for (int i = startIndex; i < lines.Count; i++)
-                {
-                    var innerValues = SplitCsvLine(lines[i]);
-                    // innerValues holds the real columns
-                    var model = MapValuesToModel(innerValues, headers, mapping);
-                    yield return model;
-                }
-            }
-            else
-            {
-                headers = SplitCsvLine(header);
-                for (int i = startIndex; i < lines.Count; i++)
-                {
-                    var values = SplitCsvLine(lines[i]);
-                    var model = MapValuesToModel(values, headers, mapping);
-                    yield return model;
-                }
+                var values = SplitCsvLine(dataLine);
+                var model = MapValuesToModel(values, headers, mapping);
+                yield return model;
             }
         }
 
@@ -145,19 +126,58 @@ namespace SmartUBK.Services
                     var v = values[i].Trim();
                     switch (h.ToLowerInvariant())
                     {
-                        case "abbreviationname": model.AbbreviationName = v; break;
-                        case "shortname": model.ShortName = v; break;
-                        case "longnameenglish": model.LongNameEnglish = v; break;
-                        case "longnamegerman": model.LongNameGerman = v; break;
-                        case "englishdescription": model.EnglishDescription = v; break;
-                        case "germandescription": model.GermanDescription = v; break;
-                        case "domainname": model.DomainName = v; break;
-                        case "category": model.Category = v; break;
-                        case "classification": model.Classification = v; break;
-                        case "createdby": model.CreatedBy = v; break;
-                        case "lifestagestage": model.LifecycleStage = v; break;
-                        case "creationdate": model.CreationDate = v; break;
-                        case "lastmodifieddate": model.LastModifiedDate = v; break;
+                        case "abbreviation name":
+                        case "abbreviationname": 
+                            model.AbbreviationName = v; 
+                            break;
+                        case "short name":
+                        case "shortname": 
+                            model.ShortName = v; 
+                            break;
+                        case "long name en":
+                        case "longnameenglish": 
+                            model.LongNameEnglish = v; 
+                            break;
+                        case "long name de":
+                        case "longnamegerman": 
+                            model.LongNameGerman = v; 
+                            break;
+                        case "description en":
+                        case "englishdescription": 
+                            model.EnglishDescription = v; 
+                            break;
+                        case "description de":
+                        case "germandescription": 
+                            model.GermanDescription = v; 
+                            break;
+                        case "domain name":
+                        case "domainname": 
+                            model.DomainName = v; 
+                            break;
+                        case "rb classifications":
+                        case "category": 
+                            model.Category = v; 
+                            break;
+                        case "autosar classifications":
+                        case "classification": 
+                            model.Classification = v; 
+                            break;
+                        case "created by":
+                        case "createdby": 
+                            model.CreatedBy = v; 
+                            break;
+                        case "life cycle state":
+                        case "lifecyclestage": 
+                            model.LifecycleStage = v; 
+                            break;
+                        case "created on":
+                        case "creationdate": 
+                            model.CreationDate = v; 
+                            break;
+                        case "updated on":
+                        case "lastmodifieddate": 
+                            model.LastModifiedDate = v; 
+                            break;
                         default: break;
                     }
                 }

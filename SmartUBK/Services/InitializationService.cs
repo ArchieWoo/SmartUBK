@@ -1,4 +1,4 @@
-using SmartUBK.Models;
+using SmartUBK.Interfaces;
 
 namespace SmartUBK.Services
 {

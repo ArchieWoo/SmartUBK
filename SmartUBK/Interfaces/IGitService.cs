@@ -1,7 +1,4 @@
-using System.Collections.Generic;
-using System.Threading.Tasks;
-
-namespace SmartUBK.Services
+namespace SmartUBK.Interfaces
 {
     public interface IGitService
     {

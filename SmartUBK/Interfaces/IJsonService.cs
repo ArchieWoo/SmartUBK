@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using SmartUBK.Models;
 
-namespace SmartUBK.Services
+namespace SmartUBK.Interfaces
 {
     public interface IJsonService
     {

@@ -1,4 +1,4 @@
-namespace SmartUBK.Services
+namespace SmartUBK.Interfaces
 {
     public interface IInitializationService
     {

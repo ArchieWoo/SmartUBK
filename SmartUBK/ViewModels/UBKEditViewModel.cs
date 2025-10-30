@@ -2,8 +2,8 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using SmartUBK.Models;
-using SmartUBK.Services;
 using Microsoft.Maui.Controls;
+using SmartUBK.Interfaces;
 
 namespace SmartUBK.ViewModels
 {

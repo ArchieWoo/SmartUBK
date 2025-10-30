@@ -1,3 +1,5 @@
+using SmartUBK.Interfaces;
+
 namespace SmartUBK.Services
 {
     public class ConfigService : IConfigService

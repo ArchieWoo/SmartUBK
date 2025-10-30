@@ -1,7 +1,5 @@
-using System.Collections.Generic;
+using SmartUBK.Interfaces;
 using System.Net.Http.Headers;
-using System.Text.Json;
-using System.Threading.Tasks;
 
 namespace SmartUBK.Services
 {
@@ -11,7 +9,6 @@ namespace SmartUBK.Services
 
         public async Task<Dictionary<string, string>> FetchFilesFromGiteeAsync(string owner, string repo, string branch, IEnumerable<string> paths, string token)
         {
-            // Gitee raw file URL format: https://gitee.com/{owner}/{repo}/raw/{branch}/{path}
             var results = new Dictionary<string, string>();
             if (!string.IsNullOrEmpty(token))
             {

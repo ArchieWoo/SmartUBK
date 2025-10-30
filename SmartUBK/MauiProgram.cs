@@ -1,5 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.DependencyInjection;
+using SmartUBK.Interfaces;
 
 namespace SmartUBK
 {
@@ -17,12 +17,13 @@ namespace SmartUBK
                 });
 
             // Register services and pages for DI
-            builder.Services.AddSingleton<Services.IConfigService, Services.ConfigService>();
-            builder.Services.AddSingleton<Services.IGitService, Services.GiteeService>();
-            builder.Services.AddSingleton<Services.ICsvService, Services.CsvService>();
-            builder.Services.AddSingleton<Services.IJsonService, Services.JsonService>();
-            builder.Services.AddSingleton<Services.IInitializationService, Services.InitializationService>();
-            builder.Services.AddSingleton<Services.IDataService, Services.DataService>();
+            builder.Services.AddSingleton<IWindowConfigService, Services.WindowConfigService>();
+            builder.Services.AddSingleton<IConfigService, Services.ConfigService>();
+            builder.Services.AddSingleton<IGitService, Services.GiteeService>();
+            builder.Services.AddSingleton<ICsvService, Services.CsvService>();
+            builder.Services.AddSingleton<IJsonService, Services.JsonService>();
+            builder.Services.AddSingleton<IInitializationService, Services.InitializationService>();
+            builder.Services.AddSingleton<IDataService, Services.DataService>();
 
             // ViewModels
             builder.Services.AddSingleton<ViewModels.StartupViewModel>();

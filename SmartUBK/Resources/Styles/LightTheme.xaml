@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    
+    <Color x:Key="ThemePrimary">#3498DB</Color>
+    <Color x:Key="ThemePrimaryDark">#2980B9</Color>
+    <Color x:Key="ThemePrimaryLight">#5DADE2</Color>
+    <Color x:Key="ThemeAccent">#E67E22</Color>
+    
+    <Color x:Key="ThemePageBackground">#F8F9FA</Color>
+    <Color x:Key="ThemeCardBackground">#FFFFFF</Color>
+    <Color x:Key="ThemeSurfaceBackground">#E8F4F8</Color>
+    
+    <Color x:Key="ThemeTextPrimary">#2C3E50</Color>
+    <Color x:Key="ThemeTextSecondary">#34495E</Color>
+    <Color x:Key="ThemeTextTertiary">#7F8C8D</Color>
+ <Color x:Key="ThemeTextDisabled">#BDC3C7</Color>
+    
+    <Color x:Key="ThemeTableHeader">#2980B9</Color>
+    <Color x:Key="ThemeTableHeaderText">#FFFFFF</Color>
+    <Color x:Key="ThemeTableRowEven">#EBF5FB</Color>
+    <Color x:Key="ThemeTableRowOdd">#FFFFFF</Color>
+    <Color x:Key="ThemeTableText">#2C3E50</Color>
+    <Color x:Key="ThemeTableBorder">#AED6F1</Color>
+    
+    <Color x:Key="ThemeSearchBackground">#FFFFFF</Color>
+    <Color x:Key="ThemeSearchText">#2C3E50</Color>
+    <Color x:Key="ThemeSearchPlaceholder">#95A5A6</Color>
+    <Color x:Key="ThemeSearchBorder">#3498DB</Color>
+    
+    <Color x:Key="ThemeBorder">#AED6F1</Color>
+    <Color x:Key="ThemeDivider">#D5DBDB</Color>
+    
+    <Color x:Key="ThemeSuccess">#27AE60</Color>
+    <Color x:Key="ThemeWarning">#F39C12</Color>
+    <Color x:Key="ThemeError">#E74C3C</Color>
+    <Color x:Key="ThemeInfo">#3498DB</Color>
+</ResourceDictionary>

@@ -7,8 +7,15 @@ namespace SmartUBK
     {
         public MainPage(MainViewModel vm)
         {
-            InitializeComponent();
+            System.Diagnostics.Debug.WriteLine("[MainPage] Constructor called");
             BindingContext = vm;
+            InitializeComponent();
+
+            System.Diagnostics.Debug.WriteLine($"[MainPage] ViewModel type: {vm?.GetType().Name}");
+            System.Diagnostics.Debug.WriteLine($"[MainPage] AbbrevTextChangedCommand is null: {vm?.AbbrevTextChangedCommand == null}");
+
+
+            System.Diagnostics.Debug.WriteLine($"[MainPage] BindingContext set to: {BindingContext?.GetType().Name}");
 
             // Ensure route for edit page
             Routing.RegisterRoute("UBKEditPage", typeof(Pages.UBKEditPage));
